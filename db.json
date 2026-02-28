@@ -1,0 +1,36 @@
+{
+  "blogs": [
+    {
+      "id": "ffa4",
+      "title": "India Vs West Inides",
+      "name": "Vasu Patel ",
+      "categories": "Sports",
+      "image": "https://static.india.com/wp-content/uploads/2022/08/WhatsApp-Image-2022-08-02-at-11.42.47-AM.jpeg",
+      "message": "ghoivwigovnlvnwfoi"
+    },
+    {
+      "id": "e833",
+      "title": "Ai Summit 2026",
+      "name": "Vasu Patel ",
+      "categories": "Technology",
+      "image": "https://sundayguardianlive.com/wp-content/uploads/2026/02/shigella-outbreak-in-cape-verde-how-to-cancel-your-holiday-claim-refunds-and-change-destination-over-health-concerns-1.jpg",
+      "message": "sfafggdbswhrhsdffjjdndrj"
+    },
+    {
+      "id": "8715",
+      "title": "Today Business News",
+      "name": "jay patel",
+      "categories": "Business",
+      "image": "https://img-cdn.publive.online/fit-in/640x430/filters:format(webp)/tice-news-prod/media/media_files/ofwAxwVHNZmPAjq0Ru4G.png",
+      "message": "vasvavggqwegg"
+    },
+    {
+      "id": "07f6",
+      "title": "India Vs Zimbabve ",
+      "name": "Jatin Sapru ",
+      "categories": "Sports",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcROpkadyL1DBy9YvKsVzXKQukw3-7P5A4V3aA&s",
+      "message": "India  won by 72 runs "
+    }
+  ]
+}
