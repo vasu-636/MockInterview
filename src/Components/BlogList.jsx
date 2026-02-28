@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react'
 import axios from 'axios'
+import { Link } from 'react-router-dom'
 
-const BlogList = ({ refreshTrigger, onReadMore }) => {
+const BlogList = ({ refreshTrigger }) => {
     const [blogs, setBlogs] = useState([])
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState('')
@@ -79,12 +80,12 @@ const BlogList = ({ refreshTrigger, onReadMore }) => {
                                 <p className='text-gray-700 text-sm line-clamp-3 mb-4'>
                                     {blog.message}
                                 </p>
-                                <button
-                                    onClick={() => onReadMore && onReadMore(blog)}
-                                    className='w-full bg-linear-to-r from-purple-600 to-blue-600 text-white font-medium py-2 rounded-lg hover:from-purple-700 hover:to-blue-700 transition duration-200'
+                                <Link
+                                    to={`/blogs/${blog._id || blog.id}`}
+                                    className='w-full inline-block text-center bg-linear-to-r from-purple-600 to-blue-600 text-white font-medium py-2 rounded-lg hover:from-purple-700 hover:to-blue-700 transition duration-200'
                                 >
                                     Read More
-                                </button>
+                                </Link>
                             </div>
                         </div>
                     ))}

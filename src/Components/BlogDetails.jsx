@@ -1,7 +1,34 @@
-import React from 'react'
+import React, { useState, useEffect } from 'react'
+import { useParams, useNavigate } from 'react-router-dom'
+import axios from 'axios'
 
-const BlogDetails = ({ blog, onBack }) => {
-    if (!blog) return null
+const BlogDetails = () => {
+    const { id } = useParams()
+    const navigate = useNavigate()
+    const [blog, setBlog] = useState(null)
+    const [loading, setLoading] = useState(true)
+    const [error, setError] = useState('')
+
+    useEffect(() => {
+        const fetchBlog = async () => {
+            try {
+                setLoading(true)
+                const res = await axios.get(`http://localhost:3000/blogs/${id}`)
+                setBlog(res.data)
+                setError('')
+            } catch (err) {
+                console.error('Error fetching blog:', err)
+                setError('Error fetching blog. Please try again.')
+            } finally {
+                setLoading(false)
+            }
+        }
+        fetchBlog()
+    }, [id])
+
+    if (loading) return <div className='text-center py-8 text-xl text-purple-800'>Loading...</div>
+    if (error) return <div className='text-center text-red-600 py-8'>{error}</div>
+    if (!blog) return <div className='text-center py-8'>Blog not found.</div>
 
     return (
         <div className='bg-linear-to-br from-blue-50 to-purple-100 min-h-screen py-8'>
@@ -26,7 +53,7 @@ const BlogDetails = ({ blog, onBack }) => {
                     </p>
                     <p className='text-gray-700 text-base whitespace-pre-line'>{blog.message}</p>
                     <button
-                        onClick={onBack}
+                        onClick={() => navigate('/blogs')}
                         className='mt-6 bg-linear-to-r from-purple-600 to-blue-600 text-white font-medium py-2 px-4 rounded-lg hover:from-purple-700 hover:to-blue-700 transition duration-200'
                     >
                         ← Back to list

@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import axios from 'axios'
+import { useNavigate } from 'react-router-dom'
 
 const Form = ({ onBlogSubmitted }) => {
     const [formData, setFormData] = useState({
@@ -69,11 +70,9 @@ const Form = ({ onBlogSubmitted }) => {
                 console.log('Blog posted successfully:', response.data)
                 setSubmitted(true)
                 setFormData({ title: '', name: '', categories: '', image: '', message: '' })
-                
-                if (onBlogSubmitted) {
-                    onBlogSubmitted()
-                }
-                
+                if (onBlogSubmitted) onBlogSubmitted()
+                // navigate to blogs list after successful submit
+                navigate('/blogs')
                 setTimeout(() => setSubmitted(false), 3000)
             } catch (error) {
                 console.error('Error posting blog:', error)
